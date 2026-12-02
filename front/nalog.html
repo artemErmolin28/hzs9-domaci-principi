@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podešavanja profila</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">BM</div>
+        <nav>
+            <a href="index.html">Početna</a>
+            <a href="prijava.html">Prijava</a>
+            <a href="zajednica.html">Forum</a>
+        </nav>
+        <a href="profil.html" class="profil">?</a>
+    </header>
+
+    <main>
+        <section class="novosti forma-box">
+            <h2>Podešavanja profila</h2>
+            <p id="infoEmail" class="podnaslov"></p>
+            <div class="forma-grupa">
+                <input type="text" id="novoIme" placeholder="Novo ime i prezime">
+                <button onclick="sacuvajIzmene()">Sačuvaj izmene</button>
+                <button class="btn-logout" onclick="odjavi()">Odjavi se</button>
+            </div>
+            <p id="msg" class="podnaslov"></p>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        const aktivanEmail = localStorage.getItem("aktivanEmail");
+        const ime = localStorage.getItem("ulogovanKorisnik");
+        if (!ime) window.location.href = "profil.html";
+
+        document.getElementById("infoEmail").textContent = `Email: ${aktivanEmail || ""}`;
+        document.getElementById("novoIme").value = ime || "";
+
+        function sacuvajIzmene() {
+            const novo = document.getElementById("novoIme").value.trim();
+            if (!novo) return;
+            const nalozi = JSON.parse(localStorage.getItem("nalozi") || "[]");
+            const k = nalozi.find(n => n.email === aktivanEmail);
+            if (k) {
+                k.ime = novo;
+                localStorage.setItem("nalozi", JSON.stringify(nalozi));
+            }
+            ulogujKorisnika(novo);
+            document.getElementById("msg").textContent = "Podaci sačuvani.";
+        }
+
+        function odjavi() {
+            localStorage.removeItem("aktivanEmail");
+            izlogujKorisnika();
+            window.location.href = "profil.html";
+        }
+    </script>
+
+</body>
+</html>
