@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Podešavanja profila</title>
+    <title>Podešavanja</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,12 +20,16 @@
 
     <main>
         <section class="novosti forma-box">
-            <h2>Podešavanja profila</h2>
-            <p id="infoEmail" class="podnaslov"></p>
+            <h2>Podešavanja</h2>
+            <p id="info" class="podnaslov"></p>
             <div class="forma-grupa">
-                <input type="text" id="novoIme" placeholder="Novo ime i prezime">
-                <button onclick="sacuvajIzmene()">Sačuvaj izmene</button>
+                <input type="text" id="ime" placeholder="Ime i prezime">
+                <input type="text" id="tel" placeholder="Telefon">
+                <input type="password" id="stara" placeholder="Trenutna šifra">
+                <input type="password" id="nova" placeholder="Nova šifra">
+                <button onclick="sacuvaj()">Sačuvaj</button>
                 <button class="btn-logout" onclick="odjavi()">Odjavi se</button>
+                <button class="btn-logout" onclick="obrisi()">Obriši nalog</button>
             </div>
             <p id="msg" class="podnaslov"></p>
         </section>
@@ -33,30 +37,38 @@
 
     <script src="js/api.js"></script>
     <script>
-        const aktivanEmail = localStorage.getItem("aktivanEmail");
-        const ime = localStorage.getItem("ulogovanKorisnik");
-        if (!ime) window.location.href = "profil.html";
+        const email = localStorage.getItem("aktivanEmail");
+        const nalozi = JSON.parse(localStorage.getItem("nalozi") || "[]");
+        const k = nalozi.find(n => n.email === email);
+        if (!k) window.location.href = "profil.html";
 
-        document.getElementById("infoEmail").textContent = `Email: ${aktivanEmail || ""}`;
-        document.getElementById("novoIme").value = ime || "";
+        info.textContent = email;
+        ime.value = k.ime || "";
+        tel.value = k.tel || "";
 
-        function sacuvajIzmene() {
-            const novo = document.getElementById("novoIme").value.trim();
-            if (!novo) return;
-            const nalozi = JSON.parse(localStorage.getItem("nalozi") || "[]");
-            const k = nalozi.find(n => n.email === aktivanEmail);
-            if (k) {
-                k.ime = novo;
-                localStorage.setItem("nalozi", JSON.stringify(nalozi));
+        function sacuvaj() {
+            if (!ime.value.trim()) return msg.textContent = "Ime je obavezno.";
+            if (nova.value) {
+                if (stara.value !== k.lozinka || nova.value.length < 4) return msg.textContent = "Proveri staru ili novu šifru.";
+                k.lozinka = nova.value;
             }
-            ulogujKorisnika(novo);
-            document.getElementById("msg").textContent = "Podaci sačuvani.";
+            k.ime = ime.value.trim();
+            k.tel = tel.value.trim();
+            localStorage.setItem("nalozi", JSON.stringify(nalozi));
+            ulogujKorisnika(k.ime);
+            stara.value = nova.value = "";
+            msg.textContent = "Sačuvano.";
         }
 
         function odjavi() {
             localStorage.removeItem("aktivanEmail");
             izlogujKorisnika();
             window.location.href = "profil.html";
+        }
+
+        function obrisi() {
+            localStorage.setItem("nalozi", JSON.stringify(nalozi.filter(n => n.email !== email)));
+            odjavi();
         }
     </script>
 
