@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil</title>
+    <title>Nalog</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,25 +14,23 @@
             <a href="index.html">Početna</a>
             <a href="prijava.html">Prijava</a>
             <a href="zajednica.html">Forum</a>
-            <a href="profil.html" class="active">Profil</a>
         </nav>
         <a href="profil.html" class="profil">?</a>
     </header>
 
     <main>
         <section class="novosti forma-box">
-            <h2>Nalog</h2>
+            <div class="auth-tabs">
+                <button type="button" id="t0" class="aktivan" onclick="mod(0)">Prijava</button>
+                <button type="button" id="t1" onclick="mod(1)">Registracija</button>
+            </div>
+            <h2 id="naslov">Dobrodošao nazad</h2>
+            <p id="opis" class="podnaslov">Unesi podatke za pristup svom nalogu.</p>
             <div class="forma-grupa">
-                <input type="text" id="ime" placeholder="Ime i prezime (samo za novi nalog)">
-                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="ime" placeholder="Ime i prezime" hidden>
+                <input type="email" id="email" placeholder="Email adresa">
                 <input type="password" id="lozinka" placeholder="Lozinka">
-                <select id="uloga">
-                    <option value="ucesnik">Učesnik</option>
-                    <option value="trener">Trener</option>
-                </select>
-                <button onclick="auth(false)">Prijavi se</button>
-                <button onclick="auth(true)">Napravi nalog</button>
-                <button class="btn-logout" onclick="izlogujKorisnika()">Odjavi se</button>
+                <button id="btn" onclick="auth()">Prijavi se</button>
             </div>
             <p id="msg" class="podnaslov"></p>
         </section>
@@ -40,26 +38,37 @@
 
     <script src="js/api.js"></script>
     <script>
-        function auth(novi) {
-            const ime = document.getElementById("ime").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const lozinka = document.getElementById("lozinka").value;
-            const uloga = document.getElementById("uloga").value;
+        if (localStorage.getItem("ulogovanKorisnik")) location.href = "nalog.html";
+        let reg = 0;
+
+        function mod(r) {
+            reg = r;
+            t0.classList.toggle("aktivan", !r);
+            t1.classList.toggle("aktivan", !!r);
+            ime.hidden = !r;
+            naslov.textContent = r ? "Napravi nalog" : "Dobrodošao nazad";
+            opis.textContent = r ? "Popuni podatke da otvoriš novi nalog." : "Unesi podatke za pristup svom nalogu.";
+            btn.textContent = r ? "Registruj se" : "Prijavi se";
+            msg.textContent = "";
+        }
+
+        function auth() {
+            const e = email.value.trim(), l = lozinka.value, i = ime.value.trim();
             const nalozi = JSON.parse(localStorage.getItem("nalozi") || "[]");
 
-            if (novi) {
-                if (!ime || !email.includes("@") || lozinka.length < 4) return msg.textContent = "Popuni sve ispravno.";
-                if (nalozi.some(n => n.email === email)) return msg.textContent = "Email već postoji.";
-                nalozi.push({ ime, email, lozinka, uloga });
+            if (reg) {
+                if (!i || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) || l.length < 4) return msg.textContent = "Popuni sve ispravno.";
+                if (nalozi.some(n => n.email === e)) return msg.textContent = "Email već postoji.";
+                nalozi.push({ ime: i, email: e, lozinka: l });
                 localStorage.setItem("nalozi", JSON.stringify(nalozi));
-                ulogujKorisnika(ime);
-                msg.textContent = `Napravljen nalog: ${ime}`;
-            } else {
-                const k = nalozi.find(n => n.email === email && n.lozinka === lozinka);
-                if (!k) return msg.textContent = "Pogrešni podaci.";
-                ulogujKorisnika(k.ime);
-                msg.textContent = `Ulogovan: ${k.ime}`;
+            } else if (!nalozi.some(n => n.email === e && n.lozinka === l)) {
+                return msg.textContent = "Pogrešni podaci.";
             }
+
+            const k = nalozi.find(n => n.email === e);
+            localStorage.setItem("aktivanEmail", k.email);
+            ulogujKorisnika(k.ime);
+            location.href = "nalog.html";
         }
     </script>
 
