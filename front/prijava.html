@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">BM</div>
+        <nav>
+            <a href="index.html">Početna</a>
+            <a href="prijava.html" class="active">Prijava</a>
+            <a href="zajednica.html">Forum</a>
+        </nav>
+        <a href="profil.html" class="profil">?</a>
+    </header>
+
+    <main>
+        <section class="novosti forma-box">
+            <div class="auth-tabs">
+                <button type="button" id="t0" class="aktivan" onclick="mod(0)">Učesnik</button>
+                <button type="button" id="t1" onclick="mod(1)">Trener</button>
+            </div>
+
+            <h2 id="naslov">Prijava učesnika</h2>
+            <p id="opis" class="podnaslov">Podaci za startni paket i merenje vremena.</p>
+
+            <div class="forma-grupa">
+                <input type="text" id="ime" placeholder="Ime i prezime">
+                <input type="email" id="email" placeholder="Email adresa">
+
+                <!-- SAMO ZA UČESNIKA -->
+                <div id="uBox" class="forma-grupa">
+                    <input type="number" id="god" placeholder="Godina rođenja (npr. 2005)">
+                    <select id="trka">
+                        <option value="42km">Maraton (42.2 km)</option>
+                        <option value="21km">Polumaraton (21.1 km)</option>
+                        <option value="2.3km">Trka zadovoljstva (2.3 km)</option>
+                    </select>
+                    <select id="majica">
+                        <option value="S">Majica: S</option>
+                        <option value="M" selected>Majica: M</option>
+                        <option value="L">Majica: L</option>
+                        <option value="XL">Majica: XL</option>
+                    </select>
+                    <input type="text" id="sos" placeholder="SOS kontakt telefon">
+                </div>
+
+                <!-- SAMO ZA TRENERA -->
+                <div id="tBox" class="forma-grupa" hidden>
+                    <input type="text" id="tel" placeholder="Kontakt telefon trenera">
+                    <select id="licTip">
+                        <option value="">Kvalifikacija / licenca...</option>
+                        <option value="ASS">Atletski savez Srbije (ASS)</option>
+                        <option value="DIF">Fakultet sporta (DIF)</option>
+                        <option value="WA">World Athletics / IAAF sertifikat</option>
+                        <option value="KOND">Sertifikovani kondicioni trener</option>
+                    </select>
+                    <input type="text" id="licBr" placeholder="Broj licence / diplome">
+                    <input type="text" id="klub" placeholder="Naziv kluba ili trkačkog tima">
+                    <input type="number" id="brojTrkaca" placeholder="Broj takmičara koje vodiš">
+                </div>
+
+                <label style="display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);">
+                    <input type="checkbox" id="uslov" style="width:auto;">
+                    <span id="uslovTxt">Potvrđujem da imam važeći lekarski pregled.</span>
+                </label>
+
+                <button onclick="prijavi()">Pošalji prijavu</button>
+            </div>
+            <p id="msg" class="podnaslov" style="margin-top:12px;"></p>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        let tr = 0;
+        ime.value = localStorage.getItem("ulogovanKorisnik") || "";
+        email.value = localStorage.getItem("aktivanEmail") || "";
+
+        function mod(t) {
+            tr = t;
+            t0.classList.toggle("aktivan", !t);
+            t1.classList.toggle("aktivan", !!t);
+            uBox.hidden = !!t;
+            tBox.hidden = !t;
+            naslov.textContent = t ? "Akreditacija trenera" : "Prijava učesnika";
+            opis.textContent = t ? "Prijava trenera i atletskog tima." : "Podaci za startni paket i merenje vremena.";
+            uslovTxt.textContent = t ? "Potvrđujem validnost licence i odgovornost za tim." : "Potvrđujem da imam važeći lekarski pregled.";
+            msg.textContent = "";
+        }
+
+        function prijavi() {
+            const i = ime.value.trim(), e = email.value.trim();
+            if (!i || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return msg.textContent = "Unesi ispravno ime i email.";
+            if (!uslov.checked) return msg.textContent = "Potvrdi izjavu pre slanja.";
+
+            let podaci;
+            if (tr) {
+                if (!tel.value.trim() || !licTip.value || licBr.value.trim().length < 4 || !klub.value.trim() || +brojTrkaca.value < 1)
+                    return msg.textContent = "Popuni telefon, licencu (min. 4 znaka), klub i broj trkača.";
+                podaci = { uloga: "trener", ime: i, email: e, tel: tel.value.trim(), licenca: licTip.value, brojLicence: licBr.value.trim(), klub: klub.value.trim(), tim: +brojTrkaca.value };
+            } else {
+                if (+god.value < 1930 || +god.value > 2012 || !sos.value.trim())
+                    return msg.textContent = "Unesi ispravnu godinu rođenja i SOS telefon.";
+                podaci = { uloga: "ucesnik", ime: i, email: e, god: +god.value, trka: trka.value, majica: majica.value, sos: sos.value.trim() };
+            }
+
+            const prijave = JSON.parse(localStorage.getItem("prijave") || "[]");
+            prijave.push(podaci);
+            localStorage.setItem("prijave", JSON.stringify(prijave));
+            msg.style.color = "var(--green)";
+            msg.textContent = tr ? `Akreditacija odobrena za trenera ${i} (${klub.value.trim()}).` : `Uspešna prijava za ${trka.value}! Startni broj: #${1000 + prijave.length}`;
+        }
+    </script>
+
+</body>
+</html>
