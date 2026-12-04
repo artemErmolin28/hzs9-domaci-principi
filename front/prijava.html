@@ -1,120 +1,152 @@
 <!DOCTYPE html>
 <html lang="sr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prijava</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prijava na trku — 40. Beogradski maraton 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo"></div>
-        <nav>
-            <a href="index.html">Početna</a>
-            <a href="prijava.html" class="active">Prijava</a>
-            <a href="zajednica.html">Forum</a>
-        </nav>
-        <a href="profil.html" class="profil">?</a>
-    </header>
+  <nav class="navbar">
+    <div class="w flex nav-in">
+      <a href="index.html" class="logo"><span class="logo-box">40</span><div><strong>BEOGRADSKI MARATON</strong><small>17–18. APRIL 2027.</small></div></a>
+      <div class="nav-links">
+        <a href="index.html">POČETNA</a>
+        <a href="index.html#trke">TRKE</a>
+        <a href="index.html#program">PROGRAM</a>
+        <a href="index.html#informacije">INFORMACIJE</a>
+        <a href="prijava.html" class="btn btn-red">PRIJAVI SE</a>
+        <a href="#" class="profil">?</a>
+      </div>
+    </div>
+  </nav>
 
-    <main>
-        <section class="novosti forma-box">
-            <div class="auth-tabs">
-                <button type="button" id="t0" class="aktivan" onclick="mod(0)">Učesnik</button>
-                <button type="button" id="t1" onclick="mod(1)">Trener</button>
-            </div>
+  <header class="sub-hero">
+    <div class="w">
+      <span class="eye">— REGISTRACIJA • 40. IZDANJE</span>
+      <h1>PRIJAVA<br>NA TRKU<span class="red">.</span></h1>
+      <p class="hero-lead">Popuni formular ispod i osiguraj svoje mesto na startu 40. Beogradskog maratona na Trgu Republike.</p>
+      <div class="info-strip">
+        <div><small>DATUM</small><strong>17–18. APRIL 2027.</strong></div>
+        <div><small>START / CILJ</small><strong>TRG REPUBLIKE</strong></div>
+        <div><small>EXPO PAKETI</small><strong>HALA 4 • SAJAM</strong></div>
+        <div><small>DISTANCE</small><strong>42K • 21K • 10K</strong></div>
+      </div>
+    </div>
+  </header>
 
-            <h2 id="naslov">Prijava učesnika</h2>
-            <p id="opis" class="podnaslov">Podaci za startni paket i merenje vremena.</p>
+  <main class="sec-gray">
+    <div class="w reg-grid">
+      <form class="reg-form">
+        <div class="form-top flex"><h2>PODACI TRKAČA</h2><small>OBAVEZNA POLJA *</small></div>
 
-            <div class="forma-grupa">
-                <input type="text" id="ime" placeholder="Ime i prezime">
-                <input type="email" id="email" placeholder="Email adresa">
+        <div class="f-sec"><span>01 / IZBOR TRKE</span></div>
+        <div class="f-row">
+          <div>
+            <label>DISTANCA *</label>
+            <select required>
+              <option value="42">Maraton — 42,195 km (Nedelja, 08:00)</option>
+              <option value="21">Polumaraton — 21,1 km (Subota, 09:00)</option>
+              <option value="10">10K trka — 10 km (Subota, 18:00)</option>
+            </select>
+          </div>
+          <div>
+            <label>VELIČINA MAJICE *</label>
+            <select required>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L" selected>L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+        </div>
 
-                <!-- SAMO ZA UČESNIKA -->
-                <div id="uBox" class="forma-grupa">
-                    <input type="number" id="god" placeholder="Godina rođenja (npr. 2005)">
-                    <select id="trka">
-                        <option value="42km">Maraton (42.2 km)</option>
-                        <option value="21km">Polumaraton (21.1 km)</option>
-                        <option value="2.3km">Trka zadovoljstva (2.3 km)</option>
-                    </select>
-                    <select id="majica">
-                        <option value="S">Majica: S</option>
-                        <option value="M" selected>Majica: M</option>
-                        <option value="L">Majica: L</option>
-                        <option value="XL">Majica: XL</option>
-                    </select>
-                    <input type="text" id="sos" placeholder="SOS kontakt telefon">
-                </div>
+        <div class="f-sec"><span>02 / LIČNI PODACI</span></div>
+        <div class="f-row">
+          <div><label>IME *</label><input type="text" required></div>
+          <div><label>PREZIME *</label><input type="text" required></div>
+        </div>
+        <div class="f-row">
+          <div><label>EMAIL ADRESA *</label><input type="email" placeholder="ime@primer.rs" required></div>
+          <div><label>TELEFON *</label><input type="tel" placeholder="+381 60 123 4567" required></div>
+        </div>
+        <div class="f-row">
+          <div><label>DATUM ROĐENJA *</label><input type="date" required></div>
+          <div><label>GRAD / DRŽAVA *</label><input type="text" value="Beograd, Srbija" required></div>
+        </div>
 
-                <!-- SAMO ZA TRENERA -->
-                <div id="tBox" class="forma-grupa" hidden>
-                    <input type="text" id="tel" placeholder="Kontakt telefon trenera">
-                    <select id="licTip">
-                        <option value="">Kvalifikacija / licenca...</option>
-                        <option value="ASS">Atletski savez Srbije (ASS)</option>
-                        <option value="DIF">Fakultet sporta (DIF)</option>
-                        <option value="WA">World Athletics / IAAF sertifikat</option>
-                        <option value="KOND">Sertifikovani kondicioni trener</option>
-                    </select>
-                    <input type="text" id="licBr" placeholder="Broj licence / diplome">
-                    <input type="text" id="klub" placeholder="Naziv kluba ili trkačkog tima">
-                </div>
+        <div class="f-sec"><span>03 / HITAN KONTAKT</span></div>
+        <div class="f-row">
+          <div><label>IME I PREZIME KONTAKTA *</label><input type="text" required></div>
+          <div><label>TELEFON ZA HITNE SLUČAJEVE *</label><input type="tel" required></div>
+        </div>
 
-                <label style="display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);">
-                    <input type="checkbox" id="uslov" style="width:auto;">
-                    <span id="uslovTxt">Potvrđujem da imam važeći lekarski pregled.</span>
-                </label>
+        <label class="chk"><input type="checkbox" required> Potvrđujem da sam zdravstveno sposoban/na za učešće na trci i prihvatam pravila organizatora.</label>
+        <button type="submit" class="btn btn-red submit-btn">POTVRDI PRIJAVU →</button>
+      </form>
 
-                <button onclick="prijavi()">Pošalji prijavu</button>
-            </div>
-            <p id="msg" class="podnaslov" style="margin-top:12px;"></p>
-        </section>
-    </main>
+      <aside class="side-col">
+        <div class="side-dark">
+          <span class="side-eye">STARTNI PAKET</span>
+          <h3>ŠTA DOBIJAŠ</h3>
+          <ul>
+            <li>Zvanični startni broj sa čipom za merenje vremena</li>
+            <li>Zvanična trkačka majica 40. Beogradskog maratona</li>
+            <li>Finišerska medalja na cilju</li>
+            <li>Okrepa duž cele staze i na cilju</li>
+            <li>Digitalna diploma sa vremenom</li>
+          </ul>
+        </div>
+        <div class="side-box blue-tint">
+          <span class="side-eye dark">PREUZIMANJE PAKETA</span>
+          <ul class="plain-list">
+            <li><strong>Lokacija:</strong> Beogradski sajam, Hala 4</li>
+            <li><strong>Četvrtak i Petak:</strong> 12:00 – 22:00</li>
+            <li><strong>Dokument:</strong> Lična karta ili pasoš</li>
+          </ul>
+          <p class="help-p" style="margin-top:14px">Imaš pitanje? Piši nam na <a href="mailto:info@beogradskimaraton.rs">info@beogradskimaraton.rs</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
 
-    <script src="js/api.js"></script>
-    <script>
-        let tr = 0;
-        ime.value = localStorage.getItem("ulogovanKorisnik") || "";
-        email.value = localStorage.getItem("aktivanEmail") || "";
+  <footer class="footer">
+    <div class="w flex ft-bot"><span>© 2026 BEOGRADSKI MARATON. SVA PRAVA ZADRŽANA.</span><span>ORGANIZATOR: BEOGRADSKI MARATON D.O.O.</span></div>
+  </footer>
 
-        function mod(t) {
-            tr = t;
-            t0.classList.toggle("aktivan", !t);
-            t1.classList.toggle("aktivan", !!t);
-            uBox.hidden = !!t;
-            tBox.hidden = !t;
-            naslov.textContent = t ? "Akreditacija trenera" : "Prijava učesnika";
-            opis.textContent = t ? "Prijava trenera i atletskog tima." : "Podaci za startni paket i merenje vremena.";
-            uslovTxt.textContent = t ? "Potvrđujem validnost licence i odgovornost za tim." : "Potvrđujem da imam važeći lekarski pregled.";
-            msg.textContent = "";
-        }
+  <script src="js/api.js"></script>
+  <script>
+    const trkeInfo = {
+      "42": { naziv: "MARATON — 42,195 KM", start: "NEDELJA • 18. APRIL 2027. • 08:00", zona: "ZONA A" },
+      "21": { naziv: "POLUMARATON — 21,1 KM", start: "SUBOTA • 17. APRIL 2027. • 09:00", zona: "ZONA B" },
+      "10": { naziv: "10K TRKA — 10 KM", start: "SUBOTA • 17. APRIL 2027. • 18:00", zona: "ZONA C" }
+    };
 
-        function prijavi() {
-            const i = ime.value.trim(), e = email.value.trim();
-            if (!i || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return msg.textContent = "Unesi ispravno ime i email.";
-            if (!uslov.checked) return msg.textContent = "Potvrdi izjavu pre slanja.";
+    const aktivanMail = localStorage.getItem("aktivanEmail");
+    if (aktivanMail) document.querySelector('input[type="email"]').value = aktivanMail;
 
-            let podaci;
-            if (tr) {
-                if (!tel.value.trim() || !licTip.value || licBr.value.trim().length < 4 || !klub.value.trim() || +brojTrkaca.value < 1)
-                    return msg.textContent = "Popuni telefon, licencu (min. 4 znaka), klub i broj trkača.";
-                podaci = { uloga: "trener", ime: i, email: e, tel: tel.value.trim(), licenca: licTip.value, brojLicence: licBr.value.trim(), klub: klub.value.trim(), tim: +brojTrkaca.value };
-            } else {
-                if (+god.value < 1930 || +god.value > 2012 || !sos.value.trim())
-                    return msg.textContent = "Unesi ispravnu godinu rođenja i SOS telefon.";
-                podaci = { uloga: "ucesnik", ime: i, email: e, god: +god.value, trka: trka.value, majica: majica.value, sos: sos.value.trim() };
-            }
+    document.querySelector(".reg-form")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const mail = (aktivanMail || document.querySelector('input[type="email"]')?.value || "").trim().toLowerCase();
+      if (!mail) return alert("Moraš biti ulogovan ili uneti email adresu.");
 
-            const prijave = JSON.parse(localStorage.getItem("prijave") || "[]");
-            prijave.push(podaci);
-            localStorage.setItem("prijave", JSON.stringify(prijave));
-            msg.style.color = "var(--green)";
-            msg.textContent = tr ? `Akreditacija odobrena za trenera ${i} (${klub.value.trim()}).` : `Uspešna prijava za ${trka.value}! Startni broj: #${1000 + prijave.length}`;
-        }
-    </script>
+      const sel = document.querySelector("select");
+      const val = sel?.value || "";
+      const kljuc = val.includes("21") ? "21" : val.includes("10") ? "10" : "42";
+      const broj = "#" + String(Math.floor(100 + Math.random() * 8900)).padStart(4, "0");
 
+      localStorage.setItem("prijavaTrka_" + mail, JSON.stringify({
+        ...trkeInfo[kljuc],
+        broj,
+        majica: document.querySelectorAll("select")[1]?.value || "L",
+        datumPrijave: new Date().toLocaleDateString("sr-RS")
+      }));
+
+      alert("Uspešno si se prijavio na trku! Tvoj startni broj je " + broj);
+      location.href = "nalog.html";
+    });
+  </script>
 </body>
 </html>
