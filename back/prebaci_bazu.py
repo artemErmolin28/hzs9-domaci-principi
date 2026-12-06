@@ -75,4 +75,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from sqlalchemy.exc import OperationalError
+    try:
+        main()
+    except OperationalError as e:
+        poruka = str(e.orig) if e.orig else str(e).splitlines()[0]
+        if "1045" in poruka:
+            poruka += "\n  → Loopia odbija lozinku: proveri lozinku i da korisnik ima Host %."
+        sys.exit(f"✗ Ne mogu da se povežem: {poruka}")
