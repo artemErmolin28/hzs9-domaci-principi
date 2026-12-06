@@ -170,7 +170,7 @@ def posalji_novi_kod(db: Session, user: models.User, *, posle_lozinke: bool) -> 
     """
     K = models.Kod
     if db.query(K).filter(K.user_id == user.id,
-                          K.created_at > func.now() - timedelta(seconds=KOD_PAUZA_S)).first():
+                          K.created_at > sad() - timedelta(seconds=KOD_PAUZA_S)).first():
         raise HTTPException(429, "Kod je upravo poslat. Novi možeš da tražiš za minut.")
     # Po adresi, ne po nalogu: ponovna registracija sa istim emailom pravi nov nalog (nov user_id),
     # pa pauza iznad tada ne važi.
@@ -185,7 +185,7 @@ def posalji_novi_kod(db: Session, user: models.User, *, posle_lozinke: bool) -> 
     elif posle_lozinke:
         rec.pokusaji = 0
     rec.kod_hash = kod_hash(user.id, kod)
-    rec.created_at, rec.istice = func.now(), func.now() + timedelta(minutes=KOD_VAZI_MIN)
+    rec.created_at, rec.istice = sad(), sad() + timedelta(minutes=KOD_VAZI_MIN)
     db.add(rec)
     db.flush()
     posta.posalji_kod(user.email, user.ime, kod)   # ako slanje padne, ništa se ne čuva
@@ -204,7 +204,7 @@ def register(data: schemas.UserCreate, request: Request, db: Session = Depends(g
     # Nepotvrđen nalog ne zauzima email (neko je možda upisao tuđi), a korisničko ime samo 30 min.
     db.query(U).filter(U.verifikovan.is_(False), or_(
         U.email == data.email,
-        and_(func.lower(U.username) == data.username.lower(), U.created_at < func.now() - timedelta(minutes=30)),
+        and_(func.lower(U.username) == data.username.lower(), U.created_at < sad() - timedelta(minutes=30)),
     )).delete(synchronize_session=False)
     if db.query(U).filter(U.email == data.email).first():
         raise HTTPException(409, "Nalog sa ovim emailom već postoji")
@@ -442,7 +442,7 @@ def send_request(data: schemas.ZahtevIn, user: models.User = Depends(current_use
             raise HTTPException(409, "Već si poslao zahtev ovom trkaču")
 
     danas = db.query(Z).filter(Z.posiljalac_id == user.id,
-                               Z.created_at > func.now() - timedelta(days=1)).count()
+                               Z.created_at > sad() - timedelta(days=1)).count()
     if danas >= MAX_ZAHTEVA_DNEVNO:
         raise HTTPException(429, "Poslao si previše zahteva danas. Pokušaj ponovo sutra.")
 
