@@ -28,6 +28,11 @@ with engine.begin() as conn:
 def seed():
     with SessionLocal() as db:
         if db.query(models.Board).first():
+            # Na Loopii (latin1) su č/ć/đ postali „?“ (npr. „?ukarica“); ime se vraća iz spiska opština.
+            for b in db.query(models.Board).filter(models.Board.name.contains("?")):
+                b.name = next((d for d in DISTRICTS if len(d) == len(b.name)
+                               and all(x in ("?", y) for x, y in zip(b.name, d))), b.name)
+            db.commit()
             return
         db.add(models.Board(name="Opšta diskusija", kind="general"))
         partners = models.Board(name="Traženje partnera za trening", kind="partners")
