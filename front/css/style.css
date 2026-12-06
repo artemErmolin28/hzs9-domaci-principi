@@ -513,3 +513,10 @@ a.forum-row:hover .forum-ime strong { color: #dc2626; }
 .pravila-kazne a, .pravila-napomena a { color: #dc2626; font-weight: 600; }
 .pravila-napomena { font-size: 12px; color: #64748b; font-family: system-ui, sans-serif; margin-top: 4px; }
 @media (max-width: 900px) { .pravila { grid-template-columns: 1fr; } .pravila-kazne { position: static; } }
+
+/* podnožje na telefonu: copyright pa linkovi jedno ispod drugog, bez gnječenja u dve uske kolone */
+@media (max-width: 640px) {
+  .ft-bot { flex-direction: column; align-items: flex-start; gap: 12px; line-height: 1.7; }
+  .ft-bot > span:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+  .ft-bot .kol-link { margin-left: 0; }
+}
