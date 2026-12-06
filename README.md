@@ -9,7 +9,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy_2-D71F00?logo=sqlalchemy&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)
 ![Render](https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black)
@@ -76,7 +76,7 @@ flowchart LR
 
     subgraph Render
         B["<b>Backend</b><br/>api.bgmaratonforum.online<br/>FastAPI + Uvicorn"]
-        D[("<b>MariaDB</b><br/>Loopia")]
+        D[("<b>PostgreSQL</b><br/>bgmaraton-db")]
     end
 
     E["<b>EmailJS</b><br/>slanje koda"]
@@ -100,7 +100,7 @@ flowchart LR
 |---|---|
 | Frontend | HTML5, CSS3, čist JavaScript (bez frameworka), Google Fonts (Barlow Condensed) |
 | Backend | Python 3.13, FastAPI, Uvicorn, Pydantic 2 |
-| Baza | MariaDB na Loopii (PyMySQL); lokalno radi i PostgreSQL (psycopg 3); SQLAlchemy 2 (ORM) |
+| Baza | PostgreSQL, SQLAlchemy 2 (ORM), psycopg 3 |
 | Email | EmailJS (REST API sa servera) |
 | Hosting | Loopia (frontend), Render (backend i baza) |
 | CI/CD | GitHub Actions (FTP objava frontenda), Render Blueprint (backend) |
@@ -140,7 +140,7 @@ hakaton/
 ├── .github/workflows/
 │   ├── deploy-front.yml        # automatska objava frontenda na Loopiu
 │   └── budi-server.yml         # ping backenda na 5 min da Render ne zaspi
-└── render.yaml                 # Render Blueprint: backend (baza je na Loopii)
+└── render.yaml                 # Render Blueprint: baza + backend
 ```
 
 ---
@@ -150,7 +150,7 @@ hakaton/
 ### Šta ti treba
 
 - Python 3.12 ili noviji
-- PostgreSQL ili MariaDB/MySQL (lokalno ili na internetu)
+- PostgreSQL (lokalno ili besplatna baza na internetu)
 - Git
 
 ### 1. Kloniraj repozitorijum
@@ -203,7 +203,7 @@ Sve se podešavaju u `back/.env` lokalno, odnosno u **Environment** na Renderu.
 
 | Promenljiva | Obavezna | Opis |
 |---|:---:|---|
-| `DATABASE_URL` | ✅ | Adresa baze: `mysql://korisnik:lozinka@host:3306/baza` (Loopia MariaDB) ili `postgresql://korisnik:lozinka@host:port/baza`. Znak `@` u korisničkom imenu piše se kao `%40`. |
+| `DATABASE_URL` | ✅ | Adresa PostgreSQL baze, `postgresql://korisnik:lozinka@host:port/baza` |
 | `CORS_ORIGINS` | | Sajtovi koji smeju da zovu API, odvojeni zarezom. Podrazumevano `https://bgmaratonforum.online,https://www.bgmaratonforum.online` |
 | `EMAILJS_SERVICE_ID` | ✅* | ID EmailJS servisa |
 | `EMAILJS_TEMPLATE_ID` | ✅* | ID šablona (parametri: `email`, `to_name`, `passcode`) |
@@ -390,7 +390,7 @@ Objava može i ručno: **Actions → Objava frontenda na Loopiu → Run workflow
 
 ### Backend i baza → Render
 
-[`render.yaml`](render.yaml) je Render Blueprint za web servis. Baza je MariaDB na Loopii; `DATABASE_URL` se upisuje ručno u Render → Environment, a podaci su sa stare Render baze prebačeni skriptom [`back/prebaci_bazu.py`](back/prebaci_bazu.py). Prvo podešavanje: **Render → New → Blueprint → izaberi repozitorijum → Apply**. Posle toga Render sam objavljuje svaki push na `main`.
+[`render.yaml`](render.yaml) je Render Blueprint koji opisuje PostgreSQL bazu i web servis i povezuje ih (`DATABASE_URL`). Za prebacivanje podataka između Render baze i MariaDB-a (npr. Loopia) postoji skripta [`back/prebaci_bazu.py`](back/prebaci_bazu.py). Prvo podešavanje: **Render → New → Blueprint → izaberi repozitorijum → Apply**. Posle toga Render sam objavljuje svaki push na `main`.
 
 > **Napomena o besplatnom planu:** backend se uspavljuje posle 15 minuta bez posetilaca, pa prvi zahtev posle toga traje do ~50 s. Besplatna baza na Renderu traje 30 dana.
 

@@ -1,5 +1,4 @@
-# Render Blueprint: backend za bgmaratonforum.online (baza je na Loopii, vidi DATABASE_URL).
-# Stara besplatna Render baza (bgmaraton-db) ističe 4.1.2027; podaci su prebačeni skriptom back/prebaci_bazu.py.
+# Render Blueprint: baza + backend za bgmaratonforum.online
 # Na render.com: New → Blueprint → izaberi ovaj repozitorijum → Apply.
 # Backend pri pokretanju sam pravi tabele i početne forume (main.py).
 
@@ -27,10 +26,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.13.9"
-      # Baza je na Loopii (MariaDB): mysql://korisnik:lozinka@mysql525.loopia.se:3306/bgmaratonforum_online
-      # Upisuje se ručno u Render → bgmaraton-api → Environment (sadrži lozinku, zato nije ovde).
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: bgmaraton-db
+          property: connectionString
       - key: CORS_ORIGINS
         value: https://bgmaratonforum.online,https://www.bgmaratonforum.online
       - key: DEV
